@@ -83,6 +83,21 @@ $yingZip   = Get-ChildItem $tmp -Filter "yingying_home_*.zip" | Select-Object -F
 if (-not $hermesZip) { Write-Host "备份里没有 hermes 配置包, 异常!" -ForegroundColor Red; exit 1 }
 Write-Ok "解压成功, 找到 Hermes 配置包 $($hermesZip.Name)"
 
+# 校验: zip 根必须有 config.yaml —— 否则 hermes import 会把文件全塞进
+# HERMES_HOME\hermes\ 子目录, 恢复出一个空壳荧荧 (2026-09-11 实测踩过)
+Add-Type -AssemblyName System.IO.Compression.FileSystem | Out-Null
+$zip = [System.IO.Compression.ZipFile]::OpenRead($hermesZip.FullName)
+try { $names = @($zip.Entries | ForEach-Object { $_.FullName }) } finally { $zip.Dispose() }
+if ($names -notcontains "config.yaml") {
+    Write-Host "备份包结构异常: zip 根没有 config.yaml, 直接 import 会恢复出空壳!" -ForegroundColor Red
+    Write-Host "请联系荧荧重新生成备份, 或手动把包内条目提到 zip 根再导入。" -ForegroundColor Red
+    exit 1
+}
+if (-not ($names | Where-Object { $_ -like "memories/*" })) {
+    Write-Warn2 "包里没找到 memories/, 记忆可能缺失 (继续, 但请留意)"
+}
+Write-Ok "包结构校验通过 (根级 config.yaml + memories/)"
+
 # ---------- 4. 安装/定位 Hermes ----------
 Write-Step "检查 Hermes ..."
 $env:HERMES_HOME = Join-Path $env:LOCALAPPDATA "hermes"
