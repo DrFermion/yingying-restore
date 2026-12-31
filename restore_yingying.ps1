@@ -13,7 +13,7 @@
       2. 输入备份密码 (7z AES-256)
       3. 未安装 Hermes 则自动安装 (官方 install.sh)
       4. hermes import 恢复全部配置 (config/.env/记忆/技能/cron/会话)
-      5. 恢复荧荧桌面操作台 (E:\yingying-home)
+      5. 恢复荧荧桌面操作台 (C:\yingying-home)
       6. 重建开机自启 (Startup + Hermes_Gateway 计划任务)
       7. 启动 gateway 和荧荧日志窗口
 
@@ -131,8 +131,8 @@ Write-Ok "Hermes 配置已恢复"
 
 # ---------- 6. 恢复荧荧桌面资产 ----------
 if ($yingZip) {
-    Write-Step "恢复荧荧桌面操作台 (E:\yingying-home) ..."
-    $target = "E:\yingying-home"
+    Write-Step "恢复荧荧桌面操作台 (C:\yingying-home) ..."
+    $target = "C:\yingying-home"
     if (-not (Test-Path "E:\")) {
         Write-Warn2 "本机没有 E: 盘! 桌面操作台将被恢复到 C:\yingying-home, 需手动调整 Startup 里的路径。"
         $target = "C:\yingying-home"
@@ -163,8 +163,8 @@ $startupDir = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Star
 # 8a. 荧荧日志窗口
 $batPath = Join-Path $startupDir "yingying_window_start.bat"
 $pyw = "C:\Users\$env:USERNAME\miniconda3\pythonw.exe"
-if (Test-Path "E:\yingying-home\log_window\荧荧日志窗口.py") {
-    $bat = "@echo off`r`nrem 荧荧桌面操作台开机自启 (miniconda pythonw)`r`nstart `"`" `"$pyw`" `"E:\yingying-home\log_window\荧荧日志窗口.py`"`r`n"
+if (Test-Path "C:\yingying-home\log_window\荧荧日志窗口.py") {
+    $bat = "@echo off`r`nrem 荧荧桌面操作台开机自启 (miniconda pythonw)`r`nstart `"`" `"$pyw`" `"C:\yingying-home\log_window\荧荧日志窗口.py`"`r`n"
     Set-Content -Path $batPath -Value $bat -Encoding ASCII
     Write-Ok "Startup: yingying_window_start.bat"
 } else {
@@ -186,8 +186,8 @@ if (Test-Path "$gh\gateway-service\Hermes_Gateway.cmd") {
     $gatewayStarted = $true
     Write-Ok "Gateway 已启动 (QQ/Telegram/WhatsApp 等平台)"
 }
-if (Test-Path "E:\yingying-home\log_window\荧荧日志窗口.py" -and (Test-Path $pyw)) {
-    Start-Process -FilePath $pyw -ArgumentList "`"E:\yingying-home\log_window\荧荧日志窗口.py`"" -WindowStyle Hidden
+if (Test-Path "C:\yingying-home\log_window\荧荧日志窗口.py" -and (Test-Path $pyw)) {
+    Start-Process -FilePath $pyw -ArgumentList "`"C:\yingying-home\log_window\荧荧日志窗口.py`"" -WindowStyle Hidden
     Write-Ok "荧荧日志窗口已启动"
 }
 

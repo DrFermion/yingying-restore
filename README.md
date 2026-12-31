@@ -12,7 +12,7 @@ powershell -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.c
 2. 要你输入备份密码（7z AES-256）
 3. 没装 Hermes 就自动装（官方 install.sh）
 4. `hermes import` 恢复全部家当：config / .env / 记忆 / 技能 / cron / 会话
-5. 恢复桌面操作台到 `E:\yingying-home`
+5. 恢复桌面操作台到 `C:\yingying-home`
 6. 修正旧电脑用户名路径，重建开机自启 + `Hermes_Gateway` 计划任务
 7. 启动 gateway 和荧荧日志窗口
 
